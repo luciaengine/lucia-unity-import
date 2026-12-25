@@ -1,0 +1,18 @@
+{
+  "name": "unity-import",
+  "version": "1.0.0",
+  "displayName": "Package Importer for Unity (.unitypackage)",
+  "icon": "Preview/icon.svg",
+  "screenshot": "Preview/artwork.svg",
+  "description": "Independent importer for .unitypackage archives into a Lucia project. Preview package contents and select scenes and assets to convert; verify asset license terms before importing.",
+  "assets": "",
+  "modules": [
+    {
+      "name": "unity-import-editor",
+      "kind": "Editor",
+      "lang": "Cpp",
+      "root": "Editor/",
+      "prebuilt": "Binaries/"
+    }
+  ]
+}
