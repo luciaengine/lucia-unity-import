@@ -7,7 +7,7 @@ Independent external package for importing `.unitypackage` archives and extracte
 Open **Package Manager** in Lucia Editor and add this Git URL:
 
 ```text
-git+https://github.com/luciaengine/lucia-unity-import.git#v1.0.0
+git+https://github.com/luciaengine/lucia-unity-import.git#v1.0.1
 ```
 
 Or pin `main`:

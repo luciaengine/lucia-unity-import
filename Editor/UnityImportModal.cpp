@@ -452,7 +452,7 @@ void UnityImportModal::Show(const std::filesystem::path& package) {
     if (!converterReady && m_ConfigWarningLabel) {
         m_ConfigWarningLabel->SetText(
             "Converter assembly is missing from the unity-import package "
-                "(Tools/UnityConverter.dll). Rebuild the Editor to restage its packages.");
+                "(Tools/UnityConverter.dll). Verify the package installation includes Tools/UnityConverter.dll.");
         m_ConfigWarningLabel->Style().Set(Style::Display, DisplayMode::Block);
     }
 
@@ -596,7 +596,7 @@ void UnityImportModal::OnImport() {
         if (m_ConfigWarningLabel) {
             m_ConfigWarningLabel->SetText(
                 "Converter assembly is missing from the unity-import package "
-                "(Tools/UnityConverter.dll). Rebuild the Editor to restage its packages.");
+                "(Tools/UnityConverter.dll). Verify the package installation includes Tools/UnityConverter.dll.");
             m_ConfigWarningLabel->Style().Set(Style::Display, DisplayMode::Block);
         }
         return;

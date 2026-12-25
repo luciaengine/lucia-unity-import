@@ -40,18 +40,29 @@ struct TrackedUnityImportModal final : GameEngine::UnityImportModal
     }
 };
 
-// The converter assembly ships INSIDE this package: Tools/UnityConverter.dll
-// is built by the OpenEngine-Unity-Scene-Converter repository and vendored at
-// the commit Tools/UnityConverter.dll.source names. ge_stage_packages
-// copies the package to <exe dir>/Packages/unity-import/ — the same
-// exe-anchored tree the PackageResolver's implicit engine-package scan mounts.
-// Anchoring to the exe keeps the converter version locked to the engine
-// build; a project shadowing this package for package-dev builds its own
-// module and can rewire the path.
+// Resolve the converter assembly relative to this package first (external Git,
+// file:, and embedded installs), then project-local and exe-staged paths.
 std::filesystem::path StagedConverterDllPath()
 {
-    return GameEngine::Platform::GetExecutablePath().parent_path() / "Packages" /
-           "unity-import" / "Tools" / "UnityConverter.dll";
+    std::error_code ec;
+    const std::filesystem::path packageLocal =
+        std::filesystem::path(__FILE__).parent_path().parent_path() / "Tools" / "UnityConverter.dll";
+    if (std::filesystem::exists(packageLocal, ec))
+        return packageLocal;
+
+    const std::filesystem::path projectLocal =
+        GameEngine::Editor::GetCurrentEditorProjectPaths().projectRoot / "Packages" /
+        "unity-import" / "Tools" / "UnityConverter.dll";
+    if (std::filesystem::exists(projectLocal, ec))
+        return projectLocal;
+
+    const std::filesystem::path exeStaged =
+        GameEngine::Platform::GetExecutablePath().parent_path() / "Packages" /
+        "unity-import" / "Tools" / "UnityConverter.dll";
+    if (std::filesystem::exists(exeStaged, ec))
+        return exeStaged;
+
+    return packageLocal;
 }
 
 void ShowImportModal(const std::filesystem::path& package)
